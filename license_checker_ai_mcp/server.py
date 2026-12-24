@@ -5,7 +5,7 @@ Open source license identification and compatibility tools powered by MEOK AI La
 
 
 import sys, os
-from auth_middleware import check_access
+from .auth_middleware import check_access
 
 import time
 from collections import defaultdict

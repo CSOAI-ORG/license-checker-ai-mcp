@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 [project]
 name = "license-checker-ai-mcp"
-version = "1.0.10"
+version = "1.0.11"
 readme = "README.md"
 description = "MCP server for license checker ai. Features identify license, check compatibility, generate license. From MEOK AI Labs."
 license = {file = "LICENSE"}
@@ -25,8 +25,8 @@ packages = ["."]
 only-include = ["server.py", "auth_middleware.py"]
 
 [project.scripts]
-license-checker-ai-mcp = "server:main"
-license_checker_ai_mcp = "server:main"
+license-checker-ai-mcp = "license_checker_ai_mcp.server:main"
+license_checker_ai_mcp = "license_checker_ai_mcp.server:main"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -46,3 +46,6 @@ warn_return_any = true
 warn_unused_Configs = true
 disallow_untyped_defs = true
 
+
+[tool.setuptools]
+packages = ["license_checker_ai_mcp"]
