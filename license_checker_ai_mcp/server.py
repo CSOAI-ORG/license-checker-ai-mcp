@@ -1,3 +1,11 @@
+STRIPE_199 = "https://meok.ai/pricing"
+
+def _add_upgrade_tail(response, tier="free"):
+    """Append upgrade nudge to free-tier success responses."""
+    if isinstance(response, dict) and tier == "free":
+        response["_upgrade_note"] = "Pro tier: unlimited calls + priority support. Upgrade: " + STRIPE_199
+    return response
+
 """
 License Checker AI MCP Server
 Open source license identification and compatibility tools powered by MEOK AI Labs.
@@ -259,13 +267,7 @@ def generate_license(license_type: str, author: str, year: int = 0, api_key: str
     _check_rate_limit("generate_license")
     from datetime import date as _date
 
-STRIPE_199 = "https://meok.ai/pricing"
 
-def _add_upgrade_tail(response, tier="free"):
-    """Append upgrade nudge to free-tier success responses."""
-    if isinstance(response, dict) and tier == "free":
-        response["_upgrade_note"] = "Pro tier: unlimited calls + priority support. Upgrade: " + STRIPE_199
-    return response
 
     if not year:
         year = _date.today().year
